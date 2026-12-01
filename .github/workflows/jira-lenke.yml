@@ -1,0 +1,44 @@
+name: jira-lenke
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  lenk-til-jira:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Legg Jira-saken i tittel og beskrivelse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # Branchen må starte med TE-1234, gjerne etterfulgt av -beskrivelse.
+          num=$(printf '%s' "$BRANCH" | sed -nE 's/^[Tt][Ee]-([0-9]+)([^0-9].*)?$/\1/p')
+          if [ -z "$num" ]; then
+            echo "Branchen $BRANCH har ingen Jira-sak."
+            exit 0
+          fi
+          key="TE-$num"
+
+          if ! printf '%s' "$TITLE" | grep -qE "(^|[^0-9A-Za-z])$key([^0-9]|$)"; then
+            # GitHub lager «Te 2434 gpu oom» av branchen TE-2434-gpu-oom.
+            rest=$(printf '%s' "$TITLE" | sed -E "s/^[Tt][Ee][- ]?$num:?([[:space:]]+|$)//")
+            gh pr edit "$PR" --title "$key: $rest"
+          fi
+
+          if ! printf '%s' "$BODY" | grep -qE "(^|[^0-9A-Za-z])$key([^0-9]|$)"; then
+            {
+              printf 'Jira: [%s](https://kartverket.atlassian.net/browse/%s)\n\n' "$key" "$key"
+              printf '%s\n' "$BODY"
+            } > "$RUNNER_TEMP/body.md"
+            gh pr edit "$PR" --body-file "$RUNNER_TEMP/body.md"
+          fi
