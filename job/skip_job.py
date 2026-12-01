@@ -37,6 +37,17 @@ def hentDokumenterTilSladding():
             logging.info(f'Status for document: {dokumentaar}_{dokumentnummer}_{embetenummer} changed to {dokumentStatus.text}. Skipping.')
             continue
 
+        # Dokumentet kan ha blitt skjermet etter at køen ble hentet
+        skjermet = requests.get(f'{database_base_url()}/dokumentskjermingstatus/{dokumentaar}/{dokumentnummer}/{embetenummer}')
+
+        if skjermet.status_code != 200:
+            logging.error(f'Could not fetch skjermingstatus for document: {docid}. Status code: {skjermet.status_code}')
+            continue
+
+        if skjermet.json() is not False:
+            logging.info(f'Document {docid} is skjermet. Skipping.')
+            continue
+
         document_url = f'{api_base_url()}intern/pantebok/gjenpart/{docid}?attestering=false'
 
         logging.info(f'Running model on document: {document_url}')

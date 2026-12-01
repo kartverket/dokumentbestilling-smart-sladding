@@ -51,6 +51,7 @@ class Backend:
     def __init__(self, documents):
         self.list_response = response(body=documents)
         self.status = {}          # docid -> response; default KLAR
+        self.skjerming = {}       # docid -> response; default false
         self.pdf = {}             # docid -> response; default a PDF
         self.model = {}           # filrevisjonid -> response or exception
         self.pdf_requests = []
@@ -64,6 +65,9 @@ class Backend:
         if url.startswith(f"{DB}/dokumentstatus/"):
             docid = "_".join(url.rsplit("/", 3)[1:])
             return self.status.get(docid, response(body="KLAR_FOR_BEHANDLING"))
+        if url.startswith(f"{DB}/dokumentskjermingstatus/"):
+            docid = "_".join(url.rsplit("/", 3)[1:])
+            return self.skjerming.get(docid, response(body=False))
         if url.startswith(f"{API}intern/pantebok/gjenpart/"):
             self.pdf_requests.append((url, kwargs))
             docid = url.rsplit("/", 1)[1].split("?")[0]
@@ -177,6 +181,23 @@ def test_document_not_ready_is_skipped(backend, status):
     skip_job.hentDokumenterTilSladding()
     assert [url for url, _ in fake.pdf_requests] == [
         f"{API}intern/pantebok/gjenpart/2001_2_200?attestering=false"]
+    assert list(fake.labels) == ["2001_2_200"]
+
+
+@pytest.mark.parametrize("skjermet", [
+    response(body=True),
+    response(status=404, body={}),
+    response(status=500, body={}),
+    response(body=None),
+    response(body="false"),
+], ids=["skjermet", "not-found", "server-error", "null", "string"])
+def test_document_not_confirmed_unskjermet_is_never_fetched(backend, skjermet):
+    fake = backend([document(1), document(2)])
+    fake.skjerming["2001_1_200"] = skjermet
+    skip_job.hentDokumenterTilSladding()
+    assert [url for url, _ in fake.pdf_requests] == [
+        f"{API}intern/pantebok/gjenpart/2001_2_200?attestering=false"]
+    assert [c["params"]["filrevisjonid"] for c in fake.model_requests] == ["rev2"]
     assert list(fake.labels) == ["2001_2_200"]
 
 
