@@ -5,6 +5,8 @@ description: Skriv Jira-saker for team Eiet i teamets faste mal (Brukerhistorie,
 
 # Jira-saker for team Eiet
 
+Originalen ligger i eiet-ki. Endre den der, ikke kopiene i teamrepoene.
+
 Alle saker skrives på norsk bokmål i malen under. Seksjonene, rekkefølgen,
 emojiene og overskriftsnivåene er faste. Bare «Testdata» er valgfri. Teksten leveres som Markdown, som
 Jira gjør om til riktig formatering når den limes inn i beskrivelsesfeltet.
@@ -91,7 +93,8 @@ treningsdata, skal det stå et kriterium for det også.
 * Hent dataene fra testdata-skillen (`.github/skills/testdata/oversikt.md`). Følg «Finne riktig testdata» i `SKILL.md` der. Ikke finn på nummer.
 * Lenken til Confluence i malen er for testeren, så den kan klikke seg til hele oversikten. Ikke hent data fra Confluence selv. Siden er en kopi av `oversikt.md` og kan være utdatert.
 * Hold det kort: et par ord om hva dataene er, for eksempel «festetomt som ikke er tinglyst» eller «person med postboks», og en lenke rett til siden. Ikke kopier adresser eller andre detaljer inn i saken. De kan endre seg i testregistrene.
-* Krever testen innlogging, skriv hvem testeren kan logge inn som, med navn og fødselsnummer fra `oversikt.md`. Personene er syntetiske.
+* Krever testen innlogging i Se eiendom, skriv hvem testeren kan logge inn som, med navn og fødselsnummer fra `oversikt.md`. Personene er syntetiske, og innloggingen skjer med TestID i ID-porten.
+* Krever testen innlogging i dokumentbestilling, skriv hvilken rolle testeren trenger, for eksempel Behandling eller Skjerming. Testeren logger inn med sin egen Kartverket-konto i Microsoft, og rollen kommer fra Entra-gruppene til kontoen. Testpersonene i `oversikt.md` kan ikke brukes der. Det samme gjelder Dokumentoppslag, som bruker Keycloak.
 * Lenk til dev. Testerne bruker dev, og test bare når de trenger ekte innlogging: Keycloak i Dokumentoppslag, eller dokumentbestilling uten security-off. Gjelder saken noe av dette, lenk til test i stedet.
   * Se eiendom: `https://seeiendom-dev.atkv3-dev.kartverket-intern.cloud` (test: `seeiendom-test`). En eiendom har stien `/eiendom/<kommune>/<gnr>/<bnr>`, med `/<festenr>/<seksjonsnr>` til slutt for feste og seksjon. For eksempel `/eiendom/0301/46/115/0/84`. Andre sider: `/bestill`, `/dokumentoppslag`, `/innboks`.
   * Dokumentbestilling: `https://dokumentbestilling-dev.atkv3-dev.kartverket-intern.cloud` (test: `dokumentbestilling-test`)

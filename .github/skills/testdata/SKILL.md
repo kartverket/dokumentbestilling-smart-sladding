@@ -7,6 +7,8 @@ description: Testdata for team Eiet i testmiljøene (grunnboken-syntest, pantebo
 
 **Alle data står i `oversikt.md` i samme mappe. Les den først.**
 
+Originalen ligger i eiet-ki. Endre den der, ikke kopiene i teamrepoene.
+
 Denne filen sier hvordan du finner riktig testdata, og hvordan du legger til mer.
 
 [Confluence-siden for testdata](https://kartverket.atlassian.net/wiki/x/BIDBu) er en kopi av `oversikt.md` for de som ikke har tilgang til GitHub. Lenk gjerne til den i tekst som andre skal lese, men hent aldri data derfra. Den kan være utdatert.

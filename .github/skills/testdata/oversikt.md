@@ -1,7 +1,7 @@
 # Testdata for team Eiet
 
 > **Sist oppdatert: 2026-12-03.**
-> Dataen bor i GitHub slik at man enklere kan bygge tester og teste underveis i utviklingsprosessen. Denne siden er en kopi ment for de som ikke har GitHub-tilgang og hentes manuelt fra GitHub ved endringer. Ikke rediger den i Confluence (endringer her blir overskrevet). For å foreslå endringer, lag en Jira-sak og få den utviklet.
+> Dataene ligger i GitHub-repoet eiet-ki, slik at man enklere kan bygge tester og teste underveis i utviklingsprosessen. Denne siden er en kopi ment for de som ikke har GitHub-tilgang og hentes manuelt fra GitHub ved endringer. Ikke rediger den i Confluence eller i kopiene i de andre repoene (endringer der blir overskrevet). For å foreslå endringer, lag en Jira-sak og få den utviklet.
 
 Dataene kommer fra testregistrene som Se eiendom og dokumentbestilling bruker, og gjelder i testmiljøene dev, test og e2e. Personene og organisasjonene er syntetiske, ikke ekte. Eiendommene er en kopi av ekte data fra matrikkelen.
 
