@@ -1,12 +1,12 @@
 ---
 name: jira-sak
-description: Skriv Jira-saker for team Eiet i teamets faste mal (Brukerhistorie, Løsningsbeskrivelse, Automatiske tester, Akseptansekriterier, Sikkerhet- og personvernvurderinger). Bruk når noen ber om en ny Jira-sak, en brukerhistorie, en oppfølgingssak eller vil gjøre om et notat, en feil eller et funn til en sak.
+description: Skriv Jira-saker for team Eiet i teamets faste mal (Brukerhistorie, Løsningsbeskrivelse, Automatiske tester, Akseptansekriterier med testdata, Sikkerhet- og personvernvurderinger). Bruk når noen ber om en ny Jira-sak, en brukerhistorie, en oppfølgingssak eller vil gjøre om et notat, en feil eller et funn til en sak.
 ---
 
 # Jira-saker for team Eiet
 
 Alle saker skrives på norsk bokmål i malen under. Seksjonene, rekkefølgen,
-emojiene og overskriftsnivåene er faste. Teksten leveres som Markdown, som
+emojiene og overskriftsnivåene er faste. Bare «Testdata» er valgfri. Teksten leveres som Markdown, som
 Jira gjør om til riktig formatering når den limes inn i beskrivelsesfeltet.
 
 ## Ordbruk
@@ -46,6 +46,15 @@ Ved utvikling av saken skal det samtidig opprettes e2e-tester.
 * Gitt at <noe annet skjer>, så skal
   * <…>
 
+#### 🔎 Testdata
+
+Relevante testdata fra [testdata-oversikten](https://kartverket.atlassian.net/wiki/x/BIDBu):
+
+* <Hva dataene er>: <lenke til siden i dev>
+* <Hva dataene er>: logg inn som <navn> (<fødselsnummer>)
+
+Mangler testdata i [testdata-oversikten](https://kartverket.atlassian.net/wiki/x/BIDBu): <hva som mangler>
+
 ## 🦺 Sikkerhet- og personvernvurderinger
 
 Ved videreutvikling må vi vurdere om endringen påvirker gjeldende sikkerhet- og personvernsvurderinger.
@@ -73,6 +82,19 @@ med det som skal skje som underpunkter. Et kriterium skal kunne testes: en
 annen utvikler skal kunne avgjøre om det er oppfylt uten å spørre. Ta med
 kanttilfellene som kan gå galt, og påvirkes statistikk, eksport eller
 treningsdata, skal det stå et kriterium for det også.
+
+**Testdata.** Valgfri hjelp til den som tester, ikke et krav. Ta den med når saken trenger bestemte testdata. Trenger saken ikke det, fjerner du hele delen, også overskriften.
+
+* Har oversikten data som passer, list dem under «Relevante testdata». Finnes ingen, fjerner du den linjen og listen.
+* Trenger saken data som ikke står i oversikten, skriv dem på linjen «Mangler testdata i testdata-oversikten». Da vet testeren hva de må finne selv, og teamet ser hva oversikten mangler. Mangler ingenting, fjerner du linjen.
+
+* Hent dataene fra testdata-skillen (`.github/skills/testdata/oversikt.md`). Følg «Finne riktig testdata» i `SKILL.md` der. Ikke finn på nummer.
+* Lenken til Confluence i malen er for testeren, så den kan klikke seg til hele oversikten. Ikke hent data fra Confluence selv. Siden er en kopi av `oversikt.md` og kan være utdatert.
+* Hold det kort: et par ord om hva dataene er, for eksempel «festetomt som ikke er tinglyst» eller «person med postboks», og en lenke rett til siden. Ikke kopier adresser eller andre detaljer inn i saken. De kan endre seg i testregistrene.
+* Krever testen innlogging, skriv hvem testeren kan logge inn som, med navn og fødselsnummer fra `oversikt.md`. Personene er syntetiske.
+* Lenk til dev. Testerne bruker dev, og test bare når de trenger ekte innlogging: Keycloak i Dokumentoppslag, eller dokumentbestilling uten security-off. Gjelder saken noe av dette, lenk til test i stedet.
+  * Se eiendom: `https://seeiendom-dev.atkv3-dev.kartverket-intern.cloud` (test: `seeiendom-test`). En eiendom har stien `/eiendom/<kommune>/<gnr>/<bnr>`, med `/<festenr>/<seksjonsnr>` til slutt for feste og seksjon. For eksempel `/eiendom/0301/46/115/0/84`. Andre sider: `/bestill`, `/dokumentoppslag`, `/innboks`.
+  * Dokumentbestilling: `https://dokumentbestilling-dev.atkv3-dev.kartverket-intern.cloud` (test: `dokumentbestilling-test`)
 
 **Sikkerhet- og personvernvurderinger.** Svar alltid Ja eller Nei på begge
 spørsmålene, med én setning om hvorfor. «Nei» krever også en begrunnelse,
