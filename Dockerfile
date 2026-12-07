@@ -35,9 +35,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
     --extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu126/
 
-# We have to use 2.12.1+cu126 for it to work on the server with sm-70
+# The cu126 builds, since the CUDA 13 builds dropped Volta (sm_70), which the server runs.
 RUN pip install --no-cache-dir --force-reinstall \
-    torch==2.12.1+cu126 torchvision==0.27.1+cu126 \
+    torch==2.13.0+cu126 torchvision==0.28.0+cu126 \
     --index-url https://download.pytorch.org/whl/cu126
 RUN pip install --no-cache-dir --force-reinstall --no-deps nvidia-cudnn-cu12==9.5.1.17
 
