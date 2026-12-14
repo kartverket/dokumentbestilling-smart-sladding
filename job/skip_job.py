@@ -33,7 +33,9 @@ def hentDokumenterTilSladding():
             logging.error(f'Could not fetch status for document: {dokumentaar}_{dokumentnummer}_{embetenummer}. Status code: {dokumentStatus.status_code}')
             continue
 
-        if dokumentStatus.text != '"KLAR_FOR_BEHANDLING"':
+        # Dokumenter under behandling som har fått ny fil, venter på forslag for den nye fila.
+        ny_fil_venter_paa_ml = document.get('nyFilVenterPaaMl', False)
+        if dokumentStatus.text != '"KLAR_FOR_BEHANDLING"' and not ny_fil_venter_paa_ml:
             logging.info(f'Status for document: {dokumentaar}_{dokumentnummer}_{embetenummer} changed to {dokumentStatus.text}. Skipping.')
             continue
 
@@ -132,7 +134,8 @@ def hentDokumenterTilSladding():
 
         response = requests.put(
             f'{database_base_url()}/labels/{dokumentaar}/{dokumentnummer}/{embetenummer}',
-            params={'mlFerdigBehandlet': 'true', 'mlPipelineVersjon': pipeline_version},
+            # filRevisjonId hindrer at forslag for en gammel fil lagres på en ny.
+            params={'mlFerdigBehandlet': 'true', 'mlPipelineVersjon': pipeline_version, 'filRevisjonId': filrevisjonid},
             json=transformed_sladdinger)
 
         if response.status_code == 200:
