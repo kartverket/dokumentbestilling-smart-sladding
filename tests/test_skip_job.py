@@ -129,7 +129,8 @@ def test_happy_path(backend):
     assert call["timeout"] == 600
 
     params, labels = fake.labels["2001_1_200"]
-    assert params == {"mlFerdigBehandlet": "true", "mlPipelineVersjon": "test-1"}
+    assert params == {"mlFerdigBehandlet": "true", "mlPipelineVersjon": "test-1",
+                      "filRevisjonId": "rev1"}
     label, = labels
     assert isinstance(label.pop("id"), str)
     assert label == {
@@ -182,6 +183,16 @@ def test_document_not_ready_is_skipped(backend, status):
     assert [url for url, _ in fake.pdf_requests] == [
         f"{API}intern/pantebok/gjenpart/2001_2_200?attestering=false"]
     assert list(fake.labels) == ["2001_2_200"]
+
+
+def test_document_under_behandling_with_new_file_is_processed(backend):
+    fake = backend([document(1, nyFilVenterPaaMl=True),
+                    document(2, nyFilVenterPaaMl=False)])
+    fake.status["2001_1_200"] = response(body="UNDER_BEHANDLING")
+    fake.status["2001_2_200"] = response(body="UNDER_BEHANDLING")
+    skip_job.hentDokumenterTilSladding()
+    assert list(fake.labels) == ["2001_1_200"]
+    assert fake.labels["2001_1_200"][0]["filRevisjonId"] == "rev1"
 
 
 @pytest.mark.parametrize("skjermet", [
